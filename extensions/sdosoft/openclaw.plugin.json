@@ -1,0 +1,60 @@
+{
+  "id": "sdosoft",
+  "name": "Sidu AI",
+  "description": "Connect OpenClaw to Sidu AI knowledge bases and customer service.",
+  "version": "0.1.0",
+  "categories": ["enterprise"],
+  "activation": {
+    "onStartup": false
+  },
+  "uiHints": {
+    "baseUrl": {
+      "label": "Digital Brain base URL",
+      "help": "The root URL of the Sidu AI Digital Brain service."
+    },
+    "accessToken": {
+      "label": "Digital Brain access token",
+      "help": "Bearer token used to access the configured Sidu AI tenant.",
+      "sensitive": true
+    },
+    "timeoutSeconds": {
+      "label": "Request timeout",
+      "help": "Maximum duration for one Digital Brain request."
+    }
+  },
+  "contracts": {
+    "tools": [
+      "sdosoft_knowledge_list",
+      "sdosoft_knowledge_search",
+      "sdosoft_service_sessions",
+      "sdosoft_service_history"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["baseUrl", "accessToken"],
+    "properties": {
+      "baseUrl": {
+        "type": "string",
+        "format": "uri",
+        "minLength": 1,
+        "maxLength": 2048
+      },
+      "accessToken": {
+        "type": ["string", "object"]
+      },
+      "timeoutSeconds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 30
+      }
+    }
+  },
+  "recommendedPrompts": [
+    "List the Sidu AI knowledge bases available to this account.",
+    "Search the selected Sidu AI knowledge base for the latest support guidance.",
+    "Show active Sidu AI customer-service sessions."
+  ]
+}

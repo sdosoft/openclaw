@@ -1,0 +1,18 @@
+{
+  "name": "@openclaw/sdosoft",
+  "version": "2026.12.14",
+  "private": true,
+  "description": "OpenClaw tools for the Sidu AI Digital Brain service.",
+  "type": "module",
+  "dependencies": {
+    "typebox": "1.4.5"
+  },
+  "devDependencies": {
+    "@openclaw/plugin-sdk": "workspace:*"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
