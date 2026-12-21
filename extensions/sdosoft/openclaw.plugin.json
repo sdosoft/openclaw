@@ -3,7 +3,7 @@
   "name": "Sidu AI",
   "description": "Connect OpenClaw to Sidu AI knowledge bases and customer service.",
   "version": "0.1.0",
-  "categories": ["enterprise"],
+  "categories": ["integrations"],
   "activation": {
     "onStartup": false
   },
