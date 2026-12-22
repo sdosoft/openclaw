@@ -45,19 +45,28 @@ The plugin sends only read requests in its first version. It bounds responses to
 
 Keep Digital Brain private credentials, tenant databases, certificates, and `.env` files outside this repository.
 
-## Build a local Sidu AI image
+## Build a Sidu AI image
 
-When Docker Hub is unavailable but the official GHCR runtime is already pulled,
-build the fork's JavaScript first and layer only the generated `dist` directory
-onto the official runtime:
+Build the Sidu AI plugin with the full OpenClaw runtime so the core output and
+workspace dependencies come from the same revision:
+
+```powershell
+docker build `
+  --build-arg OPENCLAW_EXTENSIONS=sdosoft `
+  -t ghcr.io/sdosoft/openclaw:0.1.0 `
+  .
+```
+
+For local validation on a host that cannot access Docker Hub but already has the
+official GHCR runtime, build the complete workspace outputs and use the
+compatibility overlay:
 
 ```powershell
 corepack pnpm build
-docker pull ghcr.io/openclaw/openclaw:latest
 docker build -f Dockerfile.sdosoft -t ghcr.io/sdosoft/openclaw:0.1.0 .
 ```
 
-This image uses the official runtime's Node.js dependencies and replaces its
-`/app/dist` with the locally built fork output. It is intended for local
-validation. CI or release builds should use the full OpenClaw Dockerfile from a
-runner that can access the pinned Docker Hub base images.
+The overlay synchronizes both the core `dist` and `@openclaw/ai` package output
+and fails the image build if their exports do not match. Do not copy only
+`dist`; OpenClaw core and its `@openclaw/ai` workspace package must remain
+version-aligned.

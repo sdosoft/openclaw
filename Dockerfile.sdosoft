@@ -3,4 +3,8 @@ FROM ${OPENCLAW_BASE_IMAGE}
 
 USER root
 COPY --chown=node:node dist/ /app/dist/
+COPY --chown=node:node packages/ai/dist/ /app/node_modules/@openclaw/ai/dist/
+COPY --chown=node:node packages/ai/package.json packages/ai/LICENSE /app/node_modules/@openclaw/ai/
+RUN node --input-type=module -e \
+  'const ai = await import("@openclaw/ai/transports"); if (typeof ai.googleModelSupportsMinimalThinking !== "function") throw new Error("Incompatible @openclaw/ai build");'
 USER node

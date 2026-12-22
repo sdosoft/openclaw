@@ -1,4 +1,10 @@
 *
 !dist/
 !dist/**
+!packages/
+!packages/ai/
+!packages/ai/dist/
+!packages/ai/dist/**
+!packages/ai/package.json
+!packages/ai/LICENSE
 !Dockerfile.sdosoft
